@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta - Chatbots, Software & Automação</title>
+    <style>
+        :root {
+            --dark-bg: #0A0E17;
+            --white: #FFFFFF;
+            --teal: #00D4FF;
+            --green: #10FF00;
+            --dark-transparent: rgba(10,14,23,0.95);
+        }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--white);
+            background: var(--dark-bg);
+            overflow-x: hidden;
+        }
+        header {
+            background: var(--dark-transparent);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            height: 100px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover { 
+            transform: scale(1.05); 
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--teal);
+            transform: translateY(-2px);
+        }
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero {
+            text-align: center;
+            padding-top: 10rem;
+            padding-bottom: 4rem;
+        }
+        .hero-logo {
+            display: block;
+            margin: 0 auto 2rem;
+            max-width: 500px;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0,212,255,0.3));
+            transition: transform 0.5s ease;
+        }
+        .hero-logo:hover {
+            transform: scale(1.05);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        .cta {
+            background: linear-gradient(45deg, var(--teal), var(--green));
+            color: var(--dark-bg);
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+        .cta:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 20px 50px rgba(0,212,255,0.4);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+        .stat {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--teal), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            padding: 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid rgba(0,212,255,0.2);
+            transition: all 0.5s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--teal);
+            box-shadow: 0 30px 60px rgba(0,212,255,0.15);
+        }
+        .feature-icon {
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, var(--teal), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        .testimonials {
+            background: rgba(255,255,255,0.02);
+            padding: 4rem;
+            border-radius: 30px;
+            margin: 4rem 0;
+        }
+        .testimonial {
+            font-style: italic;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .portfolio {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            height: 250px;
+            background: linear-gradient(45deg, var(--teal), var(--green));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-bg);
+            font-weight: bold;
+            transition: transform 0.4s ease;
+        }
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+        form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        input, textarea {
+            padding: 1rem;
+            border: 1px solid rgba(0,212,255,0.3);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: var(--white);
+            font-size: 1rem;
+        }
+        button {
+            background: linear-gradient(45deg, var(--teal), var(--green));
+            color: var(--dark-bg);
+            border: none;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: scale(1.02);
+        }
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--green);
+            border-top: 1px solid rgba(16,255,0,0.2);
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-logo { max-width: 300px; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <img src="logo.png" alt="Conecta!" class="logo">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <img src="hero-logo.png" alt="Conecta!" class="hero-logo">
+        <p>Revolucionamos negócios com chatbots inteligentes, software customizado e automações que conectam eficiência ao crescimento. De São Paulo para o mundo.</p>
+        <a href="#contato" class="cta">Solicite Demo Gratuita</a>
+        <div class="stats">
+            <div>
+                <div class="stat">500+</div>
+                <p>Chatbots Implantados</p>
+            </div>
+            <div>
+                <div class="stat">200+</div>
+                <p>Projetos Entregues</p>
+            </div>
+            <div>
+                <div class="stat">99%</div>
+                <p>Satisfação Cliente</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <h2 style="text-align: center; font-size: 3rem; color: var(--teal); margin-bottom: 3rem;">O Que Fazemos</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Chatbots Avançados</h3>
+                <p>IA conversacional para vendas, suporte e leads. Integra WhatsApp, sites e CRMs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Software Sob Medida</h3>
+                <p>Apps web/mobile com React, Node e Power Apps para seu fluxo único.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Automação Inteligente</h3>
+                <p>Power Automate, Zapier e scripts personalizados para zerar tarefas repetitivas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 style="text-align: center; color: var(--teal);">O Que Dizem</h2>
+        <div class="testimonial">"A Conecta dobrou nossas leads com chatbots! Incrível." – Cliente X</div>
+        <div class="testimonial">"Automação perfeita, equipe top." – Cliente Y</div>
+    </section>
+
+    <section id="portfolio">
+        <h2 style="text-align: center; font-size: 3rem; color: var(--green);">Portfólio</h2>
+        <div class="portfolio">
+            <div class="portfolio-item">Chatbot E-commerce</div>
+            <div class="portfolio-item">Sistemas</div>
+            <div class="portfolio-item">DashBoards</div>
+            <div class="portfolio-item">API's</div>
+            <div class="portfolio-item">Automações</div>
+            <div class="portfolio-item">IA</div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2 style="text-align: center; font-size: 3rem; color: var(--teal);">Vamos Conectar?</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Preencha para orçamento grátis ou demo.</p>
+        <form>
+            <input type="text" placeholder="Seu Nome" required>
+            <input type="email" placeholder="Seu Email" required>
+            <input type="text" placeholder="Empresa/Projeto">
+            <textarea rows="5" placeholder="Conte mais sobre sua necessidade..."></textarea>
+            <button type="submit">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Conecta! | São Paulo, SP | Bruno@cabeçadelampada.com.br | by Santiago.</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        });
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        document.querySelector('form').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Mensagem enviada! Em breve entramos em contato. 🚀');
+        });
+    </script>
+</body>
+</html>
