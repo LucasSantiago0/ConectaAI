@@ -5,6 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conecta - Chatbots, Software & Automação</title>
     <style>
+
+        .neural-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.1;  /* Super transparente */
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(0,212,255,0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(16,255,0,0.05) 0%, transparent 50%),
+            linear-gradient(45deg, transparent 30%, rgba(0,212,255,0.03) 50%, transparent 70%);
+        animation: neuralPulse 20s ease-in-out infinite;
+        }
+        @keyframes neuralPulse {
+            0%, 100% { opacity: 0.08; transform: scale(1); }
+            50% { opacity: 0.15; transform: scale(1.02); }
+        }
+        .neural-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .neural-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(0,212,255,0.4);
+            border-radius: 50%;
+            animation: float 25s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+
         :root {
             --dark-bg: #0A0E17;
             --white: #FFFFFF;
@@ -224,6 +268,9 @@
     </style>
 </head>
 <body>
+
+    <div class="neural-bg"></div>
+
     <header>
         <nav>
             <img src="logo.png" alt="Conecta!" class="logo">
@@ -330,6 +377,24 @@
             e.preventDefault();
             alert('Mensagem enviada! Em breve entramos em contato. 🚀');
         });
+
+        // Gera 30 partículas neurais minimalistas
+        function createNeuralParticles() {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'neural-particles';
+            document.body.appendChild(particlesContainer);
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'neural-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 25 + 's';
+                particle.style.animationDuration = (20 + Math.random() * 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createNeuralParticles();
+
     </script>
 </body>
 </html>
